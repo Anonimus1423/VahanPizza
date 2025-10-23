@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Պատվիրել պիցցա</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/pizza.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <main>
+        <section class="pizza-layout" id="pizzaLayout">
+          <figure class="pizza-layout__visual">
+            <img
+              id="pizzaImage"
+              src="./assets/pizzas/classic.svg"
+              alt="Պիցցա"
+            />
+          </figure>
+          <div class="pizza-layout__info">
+            <div class="pizza-layout__header">
+              <div>
+                <h1 id="pizzaName"></h1>
+                <p id="pizzaDescription" class="pizza-layout__description"></p>
+              </div>
+              <button
+                type="button"
+                class="favorite-toggle pizza-layout__favorite"
+                aria-label="Ավելացնել նախընտրելիների մեջ"
+                id="detailFavorite"
+              >
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 20.5L10.6 19.2C5.4 14.6 2 11.5 2 7.7C2 4.6 4.4 2.2 7.5 2.2C9.2 2.2 10.9 3 12 4.2C13.1 3 14.8 2.2 16.5 2.2C19.6 2.2 22 4.6 22 7.7C22 11.5 18.6 14.6 13.4 19.2L12 20.5Z"
+                    fill="none"
+                    stroke="#D75758"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="pizza-layout__section">
+              <h2 class="section-title">Չափը</h2>
+              <div
+                id="sizeSelector"
+                class="size-selector"
+                role="radiogroup"
+                aria-label="Պիցցայի չափ"
+              ></div>
+            </div>
+
+            <div class="pizza-layout__section">
+              <h2 class="section-title">Խմորը</h2>
+              <div
+                id="crustSelector"
+                class="crust-selector"
+                role="radiogroup"
+                aria-label="Խմորի տեսակ"
+              ></div>
+            </div>
+
+            <div class="pizza-layout__section price-highlight">
+              <span class="price-highlight__label">Գին</span>
+              <span id="pizzaPrice" class="price-highlight__value">0 դր.</span>
+            </div>
+
+            <div class="pizza-layout__section controls-row">
+              <div class="quantity-control" aria-label="Քանակ">
+                <button
+                  type="button"
+                  class="icon-button quantity-control__btn"
+                  id="qtyMinus"
+                  aria-label="Մինուս"
+                >
+                  <img src="./assets/icons/minus.svg" alt="" />
+                </button>
+                <span
+                  id="quantityValue"
+                  class="quantity-control__value"
+                  role="status"
+                  aria-live="polite"
+                  >1</span
+                >
+                <button
+                  type="button"
+                  class="icon-button quantity-control__btn is-increment"
+                  id="qtyPlus"
+                  aria-label="Պլյուս"
+                >
+                  <img src="./assets/icons/plus.svg" alt="" />
+                </button>
+              </div>
+              <div class="total-price">
+                <span class="total-price__label">Ընդհանուր</span>
+                <span id="totalPrice" class="total-price__value">0 դր.</span>
+              </div>
+            </div>
+
+            <div class="pizza-layout__section share-row">
+              <span class="share-row__label">Կիսվել</span>
+              <div class="share-row__buttons">
+                <a
+                  id="shareFacebook"
+                  class="share-btn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Կիսվել Facebook-ում"
+                  >f</a
+                >
+                <a
+                  id="shareTwitter"
+                  class="share-btn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Կիսվել Twitter-ում"
+                  >t</a
+                >
+                <a
+                  id="sharePinterest"
+                  class="share-btn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Պահպանում Pinterest-ում"
+                  >p</a
+                >
+              </div>
+            </div>
+
+            <div class="pizza-layout__section action-row">
+              <button
+                type="button"
+                class="favorite-toggle action-row__favorite"
+                id="actionFavorite"
+                aria-label="Ավելացնել նախընտրելիների մեջ"
+              >
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 20.5L10.6 19.2C5.4 14.6 2 11.5 2 7.7C2 4.6 4.4 2.2 7.5 2.2C9.2 2.2 10.9 3 12 4.2C13.1 3 14.8 2.2 16.5 2.2C19.6 2.2 22 4.6 22 7.7C22 11.5 18.6 14.6 13.4 19.2L12 20.5Z"
+                    fill="none"
+                    stroke="#D75758"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="primary-button action-row__order"
+                id="orderButton"
+              >
+                <img src="./assets/icons/bag.svg" alt="" />
+                Պատվիրել
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <form
+      id="orderForm"
+      class="sr-only"
+      action="https://formsubmit.co/vahangharibyanff@gmail.com"
+      method="POST"
+      target="_blank"
+    >
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_subject" value="Նոր պատվեր - Պիցցա" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://formsubmit.co/thanks" />
+      <input type="hidden" name="Պիցցա" id="formPizza" />
+      <input type="hidden" name="Չափ" id="formSize" />
+      <input type="hidden" name="Խմոր" id="formCrust" />
+      <input type="hidden" name="Քանակ" id="formQuantity" />
+      <input type="hidden" name="Գինը" id="formPrice" />
+      <input
+        type="email"
+        name="email"
+        id="orderEmail"
+        placeholder="Ձեր էլ. հասցեն"
+      />
+    </form>
+
+    <script src="./scripts/data.js"></script>
+    <script src="./scripts/pizza.js"></script>
+  </body>
+</html>
